@@ -1,0 +1,23 @@
+{
+  "id": "caso07",
+  "titulo": "Feature flag desligou componente no staging",
+  "tipo": "ambiguo",
+  "descricao": "Vários testes do perfil não encontram elementos; o commit não toca o perfil.",
+  "metadados": {
+    "teste": "perfil.spec.ts › mostra endereço de entrega",
+    "tipo_erro": "seletor",
+    "passou_retry": false,
+    "commit_tocou_area": false,
+    "falha_em_lote": true,
+    "taxa_falha_hist": 0.0
+  },
+  "relato_ci": "=== Pipeline CI #4807 — loja-demo (branch main) ===\nCommit a7b8c9d — \"fix(busca): corrige acento na sugestão\"\nArquivos alterados:\n  - src/pages/busca/sugestoes.ts\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › perfil.spec.ts:40:5 › mostra endereço de entrega (5.2s)\n  ✘  [chromium] › perfil.spec.ts:40:5 › mostra endereço de entrega (retry #1) (5.1s)\n  ✘  [chromium] › perfil.spec.ts:52:5 › edita endereço (5.2s)\n  ... (mais 3 testes do perfil com o mesmo erro)\n\n  1) [chromium] › perfil.spec.ts:40:5 › mostra endereço de entrega\n    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()\n    Locator: getByTestId('endereco-card')\n    Expected: visible\n    Received: <element(s) not found>\n        at perfil.spec.ts:43:47\n\n  5 failed\n  37 passed (1.1m)\n\nHistórico do teste: 0 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "AMBIENTE",
+    "acao": "Reexecutar o pipeline e avisar a infraestrutura",
+    "explicacao": "Falha injetada: a feature flag 'novo-endereco' foi desligada no servidor de configuração do staging; o código e os testes estão corretos.",
+    "fonte": [
+      "playbook PB-02"
+    ]
+  }
+}

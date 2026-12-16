@@ -1,0 +1,24 @@
+{
+  "id": "caso11",
+  "titulo": "Timeout no checkout após commit de performance (DEMO)",
+  "tipo": "conflito",
+  "descricao": "Teste estável do checkout dá timeout e passa no retry, logo após commit que mexe na página de checkout.",
+  "metadados": {
+    "teste": "checkout.spec.ts › finaliza compra com cartão",
+    "tipo_erro": "timeout",
+    "passou_retry": true,
+    "commit_tocou_area": true,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.0
+  },
+  "relato_ci": "=== Pipeline CI #4811 — loja-demo (branch main) ===\nCommit d0e1f2a — \"feat(checkout): recalcula parcelas a cada item\"\nArquivos alterados:\n  - src/pages/checkout/CheckoutPage.tsx\n  - src/pages/checkout/parcelas.ts\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › checkout.spec.ts:60:5 › finaliza compra com cartão (30.0s)\n  ✓  [chromium] › checkout.spec.ts:60:5 › finaliza compra com cartão (retry #1) (27.9s)\n\n  1) [chromium] › checkout.spec.ts:60:5 › finaliza compra com cartão\n    Test timeout of 30000ms exceeded.\n    Error: locator.click: Test timeout of 30000ms exceeded.\n    Call log:\n      - waiting for getByRole('button', { name: 'Finalizar compra' }) to be enabled\n        at checkout.spec.ts:71:52\n\n  1 flaky\n    [chromium] › checkout.spec.ts:60:5 › finaliza compra com cartão\n  41 passed (1.4m)\n\nHistórico do teste: 0 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "BUG_REAL",
+    "acao": "Abrir bug e bloquear o merge",
+    "explicacao": "Falha injetada: o commit recalcula as parcelas de forma síncrona a cada item (regressão de desempenho); a página leva ~28–32 s, então o teste às vezes passa. É um bug que PARECE flaky ([Haben24]).",
+    "fonte": [
+      "playbook PB-08",
+      "Haben et al. 2024"
+    ]
+  }
+}

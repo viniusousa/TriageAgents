@@ -1,0 +1,23 @@
+{
+  "id": "caso02",
+  "titulo": "Botão de login renomeado",
+  "tipo": "facil",
+  "descricao": "Teste de login não encontra o botão 'Entrar' após commit de redesign da página.",
+  "metadados": {
+    "teste": "login.spec.ts › faz login com credenciais válidas",
+    "tipo_erro": "seletor",
+    "passou_retry": false,
+    "commit_tocou_area": true,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.0
+  },
+  "relato_ci": "=== Pipeline CI #4802 — loja-demo (branch main) ===\nCommit b2c3d4e — \"refactor(login): novo layout do formulário\"\nArquivos alterados:\n  - src/pages/login/LoginPage.tsx\n  - src/pages/login/login.module.css\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › login.spec.ts:9:5 › faz login com credenciais válidas (5.4s)\n  ✘  [chromium] › login.spec.ts:9:5 › faz login com credenciais válidas (retry #1) (5.3s)\n\n  1) [chromium] › login.spec.ts:9:5 › faz login com credenciais válidas\n    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()\n    Locator: getByTestId('btn-entrar')\n    Expected: visible\n    Received: <element(s) not found>\n        at login.spec.ts:14:52\n\n  1 failed\n  41 passed (1.1m)\n\nHistórico do teste: 0 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "TESTE_QUEBRADO",
+    "acao": "Atualizar o teste (seletor/fluxo)",
+    "explicacao": "Falha injetada: o data-testid do botão mudou de 'btn-entrar' para 'login-submit'; a aplicação funciona.",
+    "fonte": [
+      "playbook PB-03"
+    ]
+  }
+}

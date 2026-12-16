@@ -1,0 +1,25 @@
+{
+  "id": "caso05",
+  "titulo": "Timeout na busca após mudança de CSS",
+  "tipo": "ambiguo",
+  "descricao": "Teste de busca dá timeout e passa no retry; o commit alterou apenas o CSS da página de busca.",
+  "metadados": {
+    "teste": "busca.spec.ts › filtra por categoria",
+    "tipo_erro": "timeout",
+    "passou_retry": true,
+    "commit_tocou_area": true,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.13333333333333333
+  },
+  "relato_ci": "=== Pipeline CI #4805 — loja-demo (branch main) ===\nCommit e5f6a7b — \"style(busca): ajusta espaçamento dos cards\"\nArquivos alterados:\n  - src/pages/busca/busca.module.css\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › busca.spec.ts:21:5 › filtra por categoria (30.0s)\n  ✓  [chromium] › busca.spec.ts:21:5 › filtra por categoria (retry #1) (4.0s)\n\n  1) [chromium] › busca.spec.ts:21:5 › filtra por categoria\n    Test timeout of 30000ms exceeded.\n    Error: page.waitForResponse: Test timeout of 30000ms exceeded.\n        at busca.spec.ts:25:16\n\n  1 flaky\n    [chromium] › busca.spec.ts:21:5 › filtra por categoria\n  41 passed (1.3m)\n\nHistórico do teste: 4 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "FLAKY",
+    "acao": "Quarentenar o teste e abrir issue de estabilização",
+    "explicacao": "O commit toca a área, mas só em CSS; o teste já tinha falhas intermitentes (mesmo atraso aleatório da API de busca).",
+    "fonte": [
+      "playbook PB-05",
+      "PB-07",
+      "Luo et al. 2014"
+    ]
+  }
+}

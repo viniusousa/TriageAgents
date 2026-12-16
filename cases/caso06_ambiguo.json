@@ -1,0 +1,25 @@
+{
+  "id": "caso06",
+  "titulo": "Ordem da lista de pedidos varia",
+  "tipo": "ambiguo",
+  "descricao": "Asserção sobre a ordem dos pedidos falha e passa na reexecução; nenhum commit na área.",
+  "metadados": {
+    "teste": "pedidos.spec.ts › lista pedidos do mais recente",
+    "tipo_erro": "assertion",
+    "passou_retry": true,
+    "commit_tocou_area": false,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.1
+  },
+  "relato_ci": "=== Pipeline CI #4806 — loja-demo (branch main) ===\nCommit f6a7b8c — \"feat(perfil): adiciona foto de avatar\"\nArquivos alterados:\n  - src/pages/perfil/Avatar.tsx\n  - src/pages/perfil/PerfilPage.tsx\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › pedidos.spec.ts:30:5 › lista pedidos do mais recente (2.8s)\n  ✓  [chromium] › pedidos.spec.ts:30:5 › lista pedidos do mais recente (retry #1) (2.6s)\n\n  1) [chromium] › pedidos.spec.ts:30:5 › lista pedidos do mais recente\n    Error: expect(locator).toHaveText(expected) failed\n    Locator: getByTestId('pedido').first()\n    Expected string: \"Pedido #1042\"\n    Received string: \"Pedido #1041\"\n        at pedidos.spec.ts:34:58\n\n  1 flaky\n    [chromium] › pedidos.spec.ts:30:5 › lista pedidos do mais recente\n  41 passed (1.2m)\n\nHistórico do teste: 3 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "FLAKY",
+    "acao": "Quarentenar o teste e abrir issue de estabilização",
+    "explicacao": "Falha injetada: dois pedidos com o mesmo timestamp e ordenação não estável (concorrência/ordem, [Luo14]).",
+    "fonte": [
+      "playbook PB-06",
+      "PB-07",
+      "Luo et al. 2014"
+    ]
+  }
+}

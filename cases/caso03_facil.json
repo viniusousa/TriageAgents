@@ -1,0 +1,25 @@
+{
+  "id": "caso03",
+  "titulo": "Busca com timeout intermitente",
+  "tipo": "facil",
+  "descricao": "Teste de busca estoura o tempo limite e passa na reexecução; commit só altera documentação.",
+  "metadados": {
+    "teste": "busca.spec.ts › mostra resultados para 'tênis'",
+    "tipo_erro": "timeout",
+    "passou_retry": true,
+    "commit_tocou_area": false,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.23333333333333334
+  },
+  "relato_ci": "=== Pipeline CI #4803 — loja-demo (branch main) ===\nCommit c3d4e5f — \"docs: atualiza README\"\nArquivos alterados:\n  - README.md\n  - docs/arquitetura.md\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › busca.spec.ts:7:5 › mostra resultados para 'tênis' (30.0s)\n  ✓  [chromium] › busca.spec.ts:7:5 › mostra resultados para 'tênis' (retry #1) (3.8s)\n\n  1) [chromium] › busca.spec.ts:7:5 › mostra resultados para 'tênis'\n    Test timeout of 30000ms exceeded.\n    Error: page.waitForResponse: Test timeout of 30000ms exceeded.\n        at busca.spec.ts:11:16\n\n  1 flaky\n    [chromium] › busca.spec.ts:7:5 › mostra resultados para 'tênis'\n  41 passed (1.3m)\n\nHistórico do teste: 7 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "FLAKY",
+    "acao": "Quarentenar o teste e abrir issue de estabilização",
+    "explicacao": "Falha injetada: atraso aleatório de 0–40 s na API de busca com timeout de 30 s (Async Wait, [Luo14]).",
+    "fonte": [
+      "playbook PB-05",
+      "PB-07",
+      "Luo et al. 2014"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "caso10",
+  "titulo": "Log truncado em teste novo",
+  "tipo": "faltante",
+  "descricao": "O CI truncou o log do erro e o teste é novo (sem histórico).",
+  "metadados": {
+    "teste": "favoritos.spec.ts › adiciona produto aos favoritos",
+    "tipo_erro": null,
+    "passou_retry": false,
+    "commit_tocou_area": true,
+    "falha_em_lote": false,
+    "taxa_falha_hist": null
+  },
+  "relato_ci": "=== Pipeline CI #4810 — loja-demo (branch main) ===\nCommit c9d0e1f — \"feat(favoritos): novo ícone de coração\"\nArquivos alterados:\n  - src/pages/favoritos/FavoritoButton.tsx\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › favoritos.spec.ts:8:5 › adiciona produto aos favoritos (5.3s)\n  ✘  [chromium] › favoritos.spec.ts:8:5 › adiciona produto aos favoritos (retry #1) (5.2s)\n\n  1) [chromium] › favoritos.spec.ts:8:5 › adiciona produto aos favoritos\n    [log truncado pelo CI: limite de 4 KB excedido]\n\n  1 failed\n  41 passed (1.2m)\n\nHistórico do teste: indisponível (teste criado nesta semana).",
+  "gabarito": {
+    "causa": "TESTE_QUEBRADO",
+    "acao": "Atualizar o teste (seletor/fluxo)",
+    "explicacao": "Falha injetada: o botão mudou de 'btn-favoritar' para 'fav-toggle'. Sem o tipo de erro, o caso é genuinamente ambíguo entre bug e teste quebrado.",
+    "fonte": [
+      "playbook PB-03",
+      "PB-10"
+    ]
+  }
+}

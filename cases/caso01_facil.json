@@ -1,0 +1,23 @@
+{
+  "id": "caso01",
+  "titulo": "Total do carrinho errado após cupom",
+  "tipo": "facil",
+  "descricao": "Teste do carrinho falha na asserção do total logo após commit que mexe no cálculo do cupom.",
+  "metadados": {
+    "teste": "carrinho.spec.ts › calcula total com cupom",
+    "tipo_erro": "assertion",
+    "passou_retry": false,
+    "commit_tocou_area": true,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.0
+  },
+  "relato_ci": "=== Pipeline CI #4801 — loja-demo (branch main) ===\nCommit a1b2c3d — \"feat(carrinho): aplica cupom antes do frete\"\nArquivos alterados:\n  - src/pages/carrinho/total.ts\n  - src/pages/carrinho/CarrinhoPage.tsx\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › carrinho.spec.ts:18:5 › calcula total com cupom (2.3s)\n  ✘  [chromium] › carrinho.spec.ts:18:5 › calcula total com cupom (retry #1) (2.1s)\n\n  1) [chromium] › carrinho.spec.ts:18:5 › calcula total com cupom\n    Error: expect(locator).toHaveText(expected) failed\n    Locator: getByTestId('total')\n    Expected string: \"R$ 90,00\"\n    Received string: \"R$ 100,00\"\n        at carrinho.spec.ts:24:41\n\n  1 failed\n  41 passed (1.2m)\n\nHistórico do teste: 0 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "BUG_REAL",
+    "acao": "Abrir bug e bloquear o merge",
+    "explicacao": "Falha injetada: o commit passou a aplicar o cupom sobre o subtotal sem frete, gerando total errado.",
+    "fonte": [
+      "playbook PB-04"
+    ]
+  }
+}

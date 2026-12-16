@@ -1,0 +1,23 @@
+{
+  "id": "caso12",
+  "titulo": "Conexão recusada só no pagamento após mudança de config",
+  "tipo": "conflito",
+  "descricao": "Apenas o teste de pagamento falha com conexão recusada, logo após commit que altera a configuração da API de pagamento.",
+  "metadados": {
+    "teste": "pagamento.spec.ts › paga com cartão aprovado",
+    "tipo_erro": "rede",
+    "passou_retry": false,
+    "commit_tocou_area": true,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.0
+  },
+  "relato_ci": "=== Pipeline CI #4812 — loja-demo (branch main) ===\nCommit e1f2a3b — \"chore(pagamento): move URL do gateway para config\"\nArquivos alterados:\n  - src/config/pagamento.config.ts\n  - src/pages/pagamento/gateway.ts\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › pagamento.spec.ts:30:5 › paga com cartão aprovado (1.4s)\n  ✘  [chromium] › pagamento.spec.ts:30:5 › paga com cartão aprovado (retry #1) (1.3s)\n\n  1) [chromium] › pagamento.spec.ts:30:5 › paga com cartão aprovado\n    Error: apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:9091\n    Call log:\n      - → POST http://localhost:9091/gateway/charge\n        at pagamento.spec.ts:36:30\n\n  1 failed\n  41 passed (1.2m)\n\nHistórico do teste: 0 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "BUG_REAL",
+    "acao": "Abrir bug e bloquear o merge",
+    "explicacao": "Falha injetada: o commit trocou a porta do gateway de 9090 para 9091 na config. Parece ambiente (rede), mas é bug de configuração no código (PB-09).",
+    "fonte": [
+      "playbook PB-09"
+    ]
+  }
+}

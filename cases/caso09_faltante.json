@@ -1,0 +1,24 @@
+{
+  "id": "caso09",
+  "titulo": "Build manual sem informação de commit",
+  "tipo": "faltante",
+  "descricao": "Asserção falha de forma determinística, mas o build foi manual e não há dados do commit.",
+  "metadados": {
+    "teste": "pagamento.spec.ts › aplica desconto no pix",
+    "tipo_erro": "assertion",
+    "passou_retry": false,
+    "commit_tocou_area": null,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.0
+  },
+  "relato_ci": "=== Pipeline CI #4809 — loja-demo (branch main) ===\nInformações do commit indisponíveis (build disparado manualmente).\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › pagamento.spec.ts:15:5 › aplica desconto no pix (2.0s)\n  ✘  [chromium] › pagamento.spec.ts:15:5 › aplica desconto no pix (retry #1) (1.9s)\n\n  1) [chromium] › pagamento.spec.ts:15:5 › aplica desconto no pix\n    Error: expect(locator).toHaveText(expected) failed\n    Locator: getByTestId('valor-pix')\n    Expected string: \"R$ 95,00\"\n    Received string: \"R$ 100,00\"\n        at pagamento.spec.ts:20:44\n\n  1 failed\n  41 passed (1.2m)\n\nHistórico do teste: 0 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "BUG_REAL",
+    "acao": "Abrir bug e bloquear o merge",
+    "explicacao": "Falha injetada: o desconto de 5% no pix foi removido do cálculo. Sem dados de commit, as regras não concluem.",
+    "fonte": [
+      "playbook PB-04",
+      "PB-10"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "caso08",
+  "titulo": "Dashboard não exportou o retry",
+  "tipo": "faltante",
+  "descricao": "O painel do CI não informou se houve retry; o log bruto mostra a reexecução.",
+  "metadados": {
+    "teste": "checkout.spec.ts › calcula frete por CEP",
+    "tipo_erro": "timeout",
+    "passou_retry": null,
+    "commit_tocou_area": false,
+    "falha_em_lote": false,
+    "taxa_falha_hist": 0.16666666666666666
+  },
+  "relato_ci": "=== Pipeline CI #4808 — loja-demo (branch main) ===\nCommit b8c9d0e — \"chore: atualiza dependências de dev\"\nArquivos alterados:\n  - package.json\n  - package-lock.json\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › checkout.spec.ts:44:5 › calcula frete por CEP (30.0s)\n  ✓  [chromium] › checkout.spec.ts:44:5 › calcula frete por CEP (retry #1) (5.2s)\n\n  1) [chromium] › checkout.spec.ts:44:5 › calcula frete por CEP\n    Test timeout of 30000ms exceeded.\n    Error: page.waitForResponse: Test timeout of 30000ms exceeded.\n        at checkout.spec.ts:49:16\n\n  1 flaky\n    [chromium] › checkout.spec.ts:44:5 › calcula frete por CEP\n  41 passed (1.3m)\n\nHistórico do teste: 5 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "FLAKY",
+    "acao": "Quarentenar o teste e abrir issue de estabilização",
+    "explicacao": "Falha injetada: API externa de CEP com latência variável (Async Wait). O campo passou_retry faltou nos metadados.",
+    "fonte": [
+      "playbook PB-05",
+      "PB-06",
+      "Luo et al. 2014"
+    ]
+  }
+}

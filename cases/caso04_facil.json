@@ -1,0 +1,24 @@
+{
+  "id": "caso04",
+  "titulo": "Serviço de API fora do ar no staging",
+  "tipo": "facil",
+  "descricao": "Dezenas de testes falham com conexão recusada; commit só altera o pipeline de lint.",
+  "metadados": {
+    "teste": "perfil.spec.ts › edita nome do usuário",
+    "tipo_erro": "rede",
+    "passou_retry": false,
+    "commit_tocou_area": false,
+    "falha_em_lote": true,
+    "taxa_falha_hist": 0.03333333333333333
+  },
+  "relato_ci": "=== Pipeline CI #4804 — loja-demo (branch main) ===\nCommit d4e5f6a — \"ci: ajusta cache do lint\"\nArquivos alterados:\n  - .github/workflows/lint.yml\n\nRunning 42 tests using 4 workers\n  ✘  [chromium] › perfil.spec.ts:12:5 › edita nome do usuário (1.2s)\n  ✘  [chromium] › perfil.spec.ts:12:5 › edita nome do usuário (retry #1) (1.1s)\n  ✘  [chromium] › carrinho.spec.ts:18:5 › calcula total com cupom (1.0s)\n  ... (mais 12 testes com o mesmo erro)\n\n  1) [chromium] › perfil.spec.ts:12:5 › edita nome do usuário\n    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://staging-api:8080/perfil\n    Error: connect ECONNREFUSED 10.0.3.15:8080\n        at perfil.spec.ts:13:14\n\n  14 failed\n  28 passed (0.9m)\n\nHistórico do teste: 1 falhas nas últimas 30 execuções",
+  "gabarito": {
+    "causa": "AMBIENTE",
+    "acao": "Reexecutar o pipeline e avisar a infraestrutura",
+    "explicacao": "Falha injetada: o container da API de staging foi derrubado durante o build.",
+    "fonte": [
+      "playbook PB-01",
+      "PB-02"
+    ]
+  }
+}
